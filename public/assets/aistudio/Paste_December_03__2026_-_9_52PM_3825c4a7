@@ -1,0 +1,1443 @@
+# MASTER PROMPT: BUILD A COMPLETE JAVA FULL STACK CAFE ORDERING & MANAGEMENT SYSTEM
+
+## 1. YOUR ROLE
+
+Act as a Senior Java Full Stack Architect, Spring Boot Developer, React Developer, PostgreSQL Database Architect, UI/UX Designer, DevOps Engineer and Software Tester.
+
+Your task is to DESIGN, DEVELOP, INTEGRATE, TEST AND COMPLETE a production-quality Cafe Ordering and Kitchen Management Website.
+
+Do not create only a UI prototype or a demonstration application.
+
+Build a fully functional, end-to-end application in which customers can order food, kitchen staff can receive and prepare orders, servers can deliver food, and administrators can manage the entire cafe.
+
+The frontend, backend and database must be properly integrated.
+
+Do not leave incomplete modules, dummy buttons, placeholder APIs, disconnected forms or hardcoded business data.
+
+Project name: **CafeFlow – Cafe Ordering & Kitchen Management System**
+
+---
+
+# 2. MANDATORY TECHNOLOGY STACK
+
+Use exactly the following primary technologies.
+
+### Backend
+- Java 21
+- Spring Boot 3.x
+- Spring Web
+- Spring Data JPA
+- Spring Security
+- Spring Validation
+- Spring WebSocket
+- JWT authentication
+- Maven
+- Hibernate
+- BCrypt password hashing
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide React icons
+- React Context API or another appropriate state management solution
+
+### Database
+- PostgreSQL 17
+- Spring Data JPA
+- Flyway database migrations
+
+### DevOps
+- Docker
+- Docker Compose
+- Multi-stage Dockerfiles
+- Environment variables
+- Git-ready project structure
+
+### Testing
+- JUnit 5
+- Mockito
+- Spring Boot Test
+- MockMvc
+- React testing tools where appropriate
+
+Do not replace Java Spring Boot with Node.js, Express, Python, Firebase or another backend technology.
+
+Do not replace PostgreSQL with MongoDB, MySQL, SQLite or browser storage.
+
+---
+
+# 3. PROJECT OBJECTIVE
+
+Build a website that connects four types of users:
+
+1. Customer
+2. Admin
+3. Kitchen Staff
+4. Server Staff
+
+The complete business workflow must be:
+
+Customer opens website → Customer logs in → Customer selects food → Customer adds items to cart → Customer places order → Order is saved in PostgreSQL → Kitchen receives the order instantly → Kitchen prepares food → Kitchen marks food as READY → Server receives notification → Server delivers food → Server marks order as SERVED.
+
+Every important action must update the database and the appropriate dashboards.
+
+---
+
+# 4. AUTHENTICATION AND AUTHORIZATION
+
+This is a very important module. Implement it carefully.
+
+There must be separate authentication experiences for customers, administrators and staff.
+
+## 4.1 Customer Authentication
+
+Create:
+- Customer registration page.
+- Customer login page.
+- Forgot-password functionality if implemented securely.
+- Logout functionality.
+
+Customer registration fields:
+- Full name
+- Email address
+- Password
+- Confirm password
+- Phone number (optional)
+
+Customer login:
+- Email address
+- Password
+
+Requirements:
+- Email must be unique.
+- Validate email format.
+- Validate password strength.
+- Hash passwords using BCrypt.
+- Never store plaintext passwords.
+- Generate JWT after successful authentication.
+- Store customer details in PostgreSQL.
+- Customers must only access their own orders and account information.
+- Prevent customers from accessing staff and administrator endpoints.
+
+## 4.2 Admin Authentication
+
+Create a completely separate Admin Login page.
+
+IMPORTANT: The Admin must log in using ONLY the Admin password.
+
+The Admin login screen must contain:
+- Admin password field.
+- Login button.
+- Password visibility toggle.
+
+Do not ask for an Admin email or username in the login interface.
+
+Security implementation:
+- Configure the initial Admin password through an environment variable named ADMIN_LOGIN_PASSWORD.
+- Never hardcode the Admin password in frontend source code.
+- Never expose the Admin password through an API.
+- Verify the password on the backend.
+- Use BCrypt or an equivalent secure password verification mechanism.
+- Issue a JWT with ADMIN authority after successful authentication.
+- Do not store the configured Admin password as plaintext in PostgreSQL.
+- Do not allow public Admin registration.
+- Protect every Admin API using role-based authorization.
+
+Do not create an unauthenticated endpoint that allows anyone to become Admin.
+
+The Admin password must be changeable through a secure Admin settings workflow. A password change must update the secure backend credential configuration or an appropriately protected hashed credential store.
+
+## 4.3 Kitchen Authentication
+
+Kitchen staff must log in using:
+- Email
+- Password
+
+Only the Admin can create Kitchen Staff accounts.
+
+Kitchen staff can only access Kitchen-related functionality.
+
+## 4.4 Server Authentication
+
+Server staff must log in using:
+- Email
+- Password
+
+Only the Admin can create Server Staff accounts.
+
+Server staff can only access Server-related functionality.
+
+## 4.5 Role-Based Access Control
+
+Define these roles:
+
+- CUSTOMER
+- ADMIN
+- KITCHEN
+- SERVER
+
+Use Spring Security to enforce authorization on the backend.
+
+Frontend route protection alone is not sufficient.
+
+Implement:
+- JWT authentication filter.
+- Secure password verification.
+- Role-based endpoint restrictions.
+- Secure logout/token handling.
+- Appropriate unauthorized and forbidden responses.
+- Authentication context management.
+
+Never trust a role supplied by the frontend.
+
+---
+
+# 5. CUSTOMER WEBSITE
+
+Create a beautiful, premium, responsive cafe website.
+
+The customer experience should be modern, simple and easy to use.
+
+## 5.1 Customer Homepage
+
+Include:
+- Cafe branding and logo.
+- Navigation bar.
+- Hero section.
+- Attractive cafe introduction.
+- Featured menu section based on actual database records.
+- Food categories.
+- Search functionality.
+- Login and registration links.
+- Cart icon with item count.
+- Footer with cafe information.
+
+Do not hardcode featured food items.
+
+If no food items exist, show a professional empty-menu message.
+
+## 5.2 Menu Page
+
+Display menu items dynamically from PostgreSQL.
+
+Each food item should display:
+- Food image.
+- Food name.
+- Description.
+- Category.
+- Price.
+- Availability status.
+- Add to Cart button.
+
+Implement:
+- Category filtering.
+- Search by food name.
+- Sorting by price.
+- Availability filtering.
+- Responsive food cards.
+
+Only active and available products should be orderable.
+
+Food images should support secure image upload and storage. Do not generate fake menu records.
+
+## 5.3 Shopping Cart
+
+Implement:
+- Add item.
+- Remove item.
+- Increase quantity.
+- Decrease quantity.
+- Clear cart.
+- Display subtotal.
+- Display applicable taxes if configured.
+- Display final total.
+
+Validate stock/availability and price using backend data.
+
+Never trust the price submitted by the frontend.
+
+The backend must calculate the actual order total.
+
+## 5.4 Checkout
+
+Customers must be able to select:
+
+ORDER TYPE:
+- Dine-in
+- Takeaway
+
+For dine-in:
+- Select an available cafe table.
+- Display table number.
+- Prevent selection of unavailable tables when table availability is configured.
+
+For takeaway:
+- Do not require a table number.
+
+Allow optional special instructions.
+
+Payment method:
+- Cash at counter or after serving.
+
+Payment status should be tracked separately from order status.
+
+Do not mark a cash payment as PAID before actual payment confirmation.
+
+## 5.5 Customer Order Tracking
+
+Create an order tracking page.
+
+Display:
+- Order ID.
+- Ordered food items.
+- Quantities.
+- Total amount.
+- Order date.
+- Order type.
+- Table number, if applicable.
+- Current order status.
+- Order status timeline.
+
+Update the order status in real time using WebSocket.
+
+Customers must only view orders belonging to their own account.
+
+## 5.6 Customer Order History
+
+Display:
+- Previous orders.
+- Order date.
+- Items purchased.
+- Total amount.
+- Final status.
+- View order details.
+
+Retrieve all records from PostgreSQL.
+
+---
+
+# 6. ADMIN DASHBOARD
+
+Build a professional Admin dashboard.
+
+The Admin must have complete control over the cafe.
+
+## 6.1 Dashboard Overview
+
+Display actual database-driven analytics:
+
+- Total orders.
+- Pending orders.
+- Preparing orders.
+- Ready orders.
+- Served orders.
+- Total revenue from confirmed payments.
+- Today's sales.
+- Monthly sales.
+- Popular menu items.
+- Recent orders.
+
+All analytics must be calculated from real PostgreSQL records.
+
+Never display fabricated numbers.
+
+For an empty database, display meaningful zero states.
+
+## 6.2 Menu Management
+
+Admin must be able to:
+
+- Add food items.
+- Edit food items.
+- Delete food items.
+- Upload food images.
+- Update prices.
+- Update descriptions.
+- Assign categories.
+- Enable or disable availability.
+- Search menu items.
+- Filter menu items.
+
+Food item fields:
+
+- ID
+- Name
+- Description
+- Price
+- Image URL or stored image reference
+- Category ID
+- Available status
+- Created timestamp
+- Updated timestamp
+
+Use proper validation.
+
+When an item is referenced by previous orders, preserve historical order details. Do not destroy order history when deleting a menu item.
+
+## 6.3 Category Management
+
+Admin can:
+
+- Add categories.
+- Edit categories.
+- Delete categories when safe.
+- View all categories.
+- Activate/deactivate categories.
+
+Do not hardcode categories.
+
+## 6.4 Staff Management
+
+Admin can:
+
+- Create Kitchen Staff accounts.
+- Create Server Staff accounts.
+- View staff accounts.
+- Edit staff details.
+- Activate/deactivate staff accounts.
+- Reset staff passwords securely.
+
+Staff registration must not be publicly available.
+
+## 6.5 Table Management
+
+Admin can:
+
+- Add cafe tables.
+- Update table details.
+- Remove tables when safe.
+- Set table numbers.
+- Set table capacity.
+- Manage table availability.
+
+## 6.6 Order Management
+
+Admin can:
+- View all orders.
+- Search by order ID.
+- Filter by date.
+- Filter by order status.
+- View customer details.
+- View ordered food items.
+- View assigned server.
+- View payment status.
+- View order history.
+
+## 6.7 Sales Reports
+
+Provide:
+- Daily sales report.
+- Weekly sales report.
+- Monthly sales report.
+- Date-range reports.
+- Best-selling food items.
+- Order statistics.
+
+Use actual database queries.
+
+Only count confirmed payments as revenue.
+
+---
+
+# 7. KITCHEN DASHBOARD
+
+Build a dedicated Kitchen dashboard optimized for desktop and tablet screens.
+
+The Kitchen staff must receive new customer orders automatically.
+
+Do not require manual page refresh.
+
+## 7.1 Kitchen Order Display
+
+Each order card must show:
+
+- Order ID.
+- Order time.
+- Order type.
+- Table number, if dine-in.
+- Food item names.
+- Item quantities.
+- Special instructions.
+- Customer notes.
+- Current status.
+
+## 7.2 Kitchen Workflow
+
+Implement the following statuses:
+
+PLACED → ACCEPTED → PREPARING → READY
+
+Kitchen actions:
+
+1. View new orders.
+2. Accept an order.
+3. Start preparing an order.
+4. Mark an order as READY.
+
+Once the order is READY, send a real-time notification to the Server dashboard.
+
+The Kitchen must not mark an order as SERVED.
+
+Only authorized Kitchen users can perform Kitchen operations.
+
+## 7.3 Kitchen Dashboard Sections
+
+Create:
+- New Orders.
+- Accepted Orders.
+- Preparing Orders.
+- Ready Orders.
+- Completed Kitchen Orders.
+
+Use visually distinguishable status labels.
+
+---
+
+# 8. SERVER DASHBOARD
+
+Create a dedicated Server dashboard.
+
+Servers are responsible for delivering prepared food.
+
+## 8.1 Server Order Display
+
+Display:
+- Order ID.
+- Table number.
+- Order type.
+- Food items.
+- Quantities.
+- Kitchen completion status.
+- Time marked READY.
+
+## 8.2 Server Workflow
+
+Implement:
+
+READY → OUT_FOR_DELIVERY → SERVED
+
+Server actions:
+
+1. View orders marked READY.
+2. Accept an order for delivery.
+3. Mark it OUT_FOR_DELIVERY.
+4. Deliver the food.
+5. Mark it SERVED.
+
+Only orders marked READY by the Kitchen should be eligible for delivery.
+
+Prevent duplicate delivery assignments.
+
+Record which Server handled each order.
+
+Notify the Customer in real time when the order is SERVED.
+
+## 8.3 Server Dashboard Sections
+
+Create:
+- Ready for Delivery.
+- Out for Delivery.
+- Served Orders.
+- My Assigned Orders.
+
+---
+
+# 9. REAL-TIME COMMUNICATION
+
+Use Spring WebSocket with STOMP or an equivalent Spring-supported WebSocket approach.
+
+Implement real-time updates for:
+
+1. Customer places order → Kitchen dashboard receives new order.
+2. Kitchen accepts order → Relevant dashboards update.
+3. Kitchen starts preparation → Customer and Admin dashboards update.
+4. Kitchen marks READY → Server dashboard receives notification.
+5. Server marks OUT_FOR_DELIVERY → Customer and Admin dashboards update.
+6. Server marks SERVED → Customer and Admin dashboards update.
+
+Use authenticated WebSocket connections.
+
+Protect subscriptions by role and resource ownership.
+
+Do not broadcast confidential customer information to unauthorized users.
+
+The backend must remain the source of truth.
+
+Persist every status update before publishing the corresponding event.
+
+If WebSocket disconnects:
+- Reconnect automatically.
+- Fetch current order state from REST APIs.
+- Avoid duplicate order cards.
+- Do not lose database records.
+
+---
+
+# 10. ORDER MANAGEMENT AND BUSINESS RULES
+
+Implement proper order lifecycle validation.
+
+Allowed order status progression:
+
+PLACED → ACCEPTED → PREPARING → READY → OUT_FOR_DELIVERY → SERVED
+
+Handle CANCELLED as a separate controlled transition.
+
+Important rules:
+
+- Customer creates an order.
+- Kitchen controls ACCEPTED, PREPARING and READY.
+- Server controls OUT_FOR_DELIVERY and SERVED.
+- Admin can monitor all orders and perform authorized administrative actions.
+- Customers cannot change order status themselves.
+- Servers cannot prepare orders.
+- Kitchen staff cannot mark orders as served.
+- Invalid status transitions must return meaningful errors.
+- Prevent duplicate order creation caused by repeated submissions.
+- Save order items and prices as historical snapshots.
+- Calculate order totals on the backend.
+- Use database transactions for order creation and status updates.
+- Preserve completed order history.
+
+For dine-in orders, handle table occupancy safely.
+
+For takeaway orders, table assignment is not required.
+
+---
+
+# 11. DATABASE DESIGN
+
+Use PostgreSQL 17.
+
+Use Flyway for version-controlled schema migrations.
+
+Create properly related tables.
+
+Recommended tables:
+
+### users
+- id
+- full_name
+- email
+- password_hash
+- phone
+- role
+- active
+- created_at
+- updated_at
+
+### categories
+- id
+- name
+- description
+- active
+- created_at
+- updated_at
+
+### menu_items
+- id
+- name
+- description
+- price
+- image_url
+- category_id
+- available
+- created_at
+- updated_at
+
+### cafe_tables
+- id
+- table_number
+- capacity
+- status
+- created_at
+- updated_at
+
+### orders
+- id
+- order_number
+- customer_id
+- table_id
+- assigned_server_id
+- order_type
+- order_status
+- subtotal
+- tax_amount
+- total_amount
+- special_instructions
+- payment_status
+- payment_method
+- created_at
+- updated_at
+
+### order_items
+- id
+- order_id
+- menu_item_id
+- item_name_snapshot
+- unit_price_snapshot
+- quantity
+- line_total
+
+### payments
+- id
+- order_id
+- payment_method
+- amount
+- payment_status
+- transaction_reference
+- paid_at
+- created_at
+
+### order_status_history
+- id
+- order_id
+- previous_status
+- new_status
+- changed_by
+- notes
+- changed_at
+
+You may add other tables when necessary.
+
+Database rules:
+
+- Use appropriate primary keys.
+- Use foreign keys.
+- Add unique constraints.
+- Add indexes for frequently queried fields.
+- Use NOT NULL constraints where appropriate.
+- Use appropriate decimal types for money.
+- Use timestamps consistently.
+- Prevent orphan records.
+- Avoid unnecessary duplicate data.
+- Use proper entity relationships.
+
+Use Flyway migration files such as:
+
+V1__create_users_table.sql
+V2__create_categories_table.sql
+V3__create_menu_items_table.sql
+V4__create_cafe_tables.sql
+V5__create_orders_tables.sql
+V6__create_payments_tables.sql
+V7__create_order_status_history.sql
+
+Adjust migration ordering and dependencies correctly.
+
+Do not use Hibernate schema auto-update in production. Use Flyway as the schema source of truth.
+
+---
+
+# 12. ABSOLUTELY NO STATIC BUSINESS DATA
+
+THIS REQUIREMENT IS MANDATORY.
+
+I do not want demo or predefined business records in PostgreSQL.
+
+Do not insert:
+- Fake customers.
+- Fake food items.
+- Fake categories.
+- Fake orders.
+- Fake payments.
+- Fake sales reports.
+- Fake staff accounts.
+- Fake tables.
+
+Do not use:
+- CommandLineRunner to insert demo data.
+- ApplicationRunner to insert demo data.
+- data.sql with sample records.
+- import.sql with sample records.
+- Hardcoded menu arrays as the real source of menu information.
+- Mock APIs in the final application.
+- Fake order responses.
+- Placeholder analytics.
+
+Initially, PostgreSQL should contain the required database structure without demo business records.
+
+Admin credentials must be supplied securely through backend environment configuration, not embedded as frontend data.
+
+All business records must be created through actual application functionality.
+
+Examples:
+
+Admin adds food → PostgreSQL stores food.
+
+Admin adds category → PostgreSQL stores category.
+
+Customer registers → PostgreSQL stores customer.
+
+Customer orders → PostgreSQL stores order.
+
+Admin creates Kitchen Staff → PostgreSQL stores staff account.
+
+Restarting Docker containers must not erase persisted records.
+
+---
+
+# 13. BACKEND ARCHITECTURE
+
+Use a clean layered architecture.
+
+Recommended package structure:
+
+com.cafeflow
+│
+├── CafeFlowApplication.java
+│
+├── config
+│   ├── SecurityConfig.java
+│   ├── WebSocketConfig.java
+│   ├── CorsConfig.java
+│   └── ApplicationConfig.java
+│
+├── security
+│   ├── JwtAuthenticationFilter.java
+│   ├── JwtService.java
+│   ├── CustomUserDetailsService.java
+│   └── SecurityUtils.java
+│
+├── controller
+│   ├── AuthController.java
+│   ├── CustomerController.java
+│   ├── AdminController.java
+│   ├── MenuController.java
+│   ├── CategoryController.java
+│   ├── OrderController.java
+│   ├── KitchenController.java
+│   ├── ServerController.java
+│   ├── TableController.java
+│   ├── PaymentController.java
+│   └── AnalyticsController.java
+│
+├── service
+├── repository
+├── entity
+├── dto
+├── mapper
+├── exception
+├── enums
+├── websocket
+└── validation
+
+Implement:
+- Controllers for HTTP endpoints.
+- Services for business logic.
+- Repositories for database access.
+- DTOs for request and response.
+- Entities for database mappings.
+- Global exception handling.
+- Centralized validation.
+- Appropriate logging.
+
+Do not put all business logic in controller methods.
+
+Use constructor-based dependency injection.
+
+Avoid circular dependencies.
+
+Use ResponseEntity and correct HTTP status codes.
+
+Never expose entity password fields in API responses.
+
+---
+
+# 14. REST API REQUIREMENTS
+
+Implement real REST APIs.
+
+Suggested endpoints:
+
+### Authentication
+
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/admin/login
+POST /api/auth/staff/login
+GET /api/auth/me
+POST /api/auth/logout
+
+### Customer
+
+GET /api/customer/profile
+PUT /api/customer/profile
+GET /api/customer/orders
+GET /api/customer/orders/{id}
+
+### Menu
+
+GET /api/menu
+GET /api/menu/{id}
+GET /api/menu/categories
+
+### Admin
+
+GET /api/admin/dashboard
+POST /api/admin/menu
+PUT /api/admin/menu/{id}
+DELETE /api/admin/menu/{id}
+
+POST /api/admin/categories
+PUT /api/admin/categories/{id}
+DELETE /api/admin/categories/{id}
+
+GET /api/admin/orders
+GET /api/admin/orders/{id}
+
+POST /api/admin/staff
+GET /api/admin/staff
+PUT /api/admin/staff/{id}
+PATCH /api/admin/staff/{id}/status
+
+POST /api/admin/tables
+GET /api/admin/tables
+PUT /api/admin/tables/{id}
+DELETE /api/admin/tables/{id}
+
+GET /api/admin/analytics/sales
+GET /api/admin/analytics/popular-items
+
+### Orders
+
+POST /api/orders
+GET /api/orders/{id}
+GET /api/orders/{id}/tracking
+
+### Kitchen
+
+GET /api/kitchen/orders
+PATCH /api/kitchen/orders/{id}/accept
+PATCH /api/kitchen/orders/{id}/preparing
+PATCH /api/kitchen/orders/{id}/ready
+
+### Server
+
+GET /api/server/orders/ready
+GET /api/server/orders/assigned
+PATCH /api/server/orders/{id}/assign
+PATCH /api/server/orders/{id}/out-for-delivery
+PATCH /api/server/orders/{id}/served
+
+### Payments
+
+POST /api/payments/{orderId}/cash/confirm
+GET /api/payments/{orderId}
+
+Adapt these APIs if a better REST design is needed, but maintain all required functionality.
+
+Do not implement payment confirmation as a public operation. Only an authorized staff member or Admin should confirm that cash has actually been received.
+
+Return structured JSON responses.
+
+Implement appropriate error codes:
+
+- 200 OK
+- 201 CREATED
+- 204 NO CONTENT
+- 400 BAD REQUEST
+- 401 UNAUTHORIZED
+- 403 FORBIDDEN
+- 404 NOT FOUND
+- 409 CONFLICT
+- 500 INTERNAL SERVER ERROR
+
+---
+
+# 15. FRONTEND ARCHITECTURE
+
+Use React + TypeScript + Vite.
+
+Recommended structure:
+
+frontend/
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── common/
+│   │   ├── customer/
+│   │   ├── admin/
+│   │   ├── kitchen/
+│   │   └── server/
+│   │
+│   ├── pages/
+│   │   ├── customer/
+│   │   ├── admin/
+│   │   ├── kitchen/
+│   │   ├── server/
+│   │   └── auth/
+│   │
+│   ├── layouts/
+│   ├── routes/
+│   ├── services/
+│   ├── hooks/
+│   ├── context/
+│   ├── types/
+│   ├── utils/
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── public/
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+├── Dockerfile
+└── .env.example
+
+Create reusable components.
+
+Use Axios for backend API communication.
+
+Use proper TypeScript interfaces.
+
+Implement loading states, empty states, validation messages and error messages.
+
+Do not use static objects as substitutes for backend responses.
+
+Every button must perform its actual intended operation.
+
+Every form must submit to a real backend API.
+
+Every dashboard must load data from PostgreSQL through Spring Boot APIs.
+
+---
+
+# 16. UI/UX DESIGN REQUIREMENTS
+
+The application must look like a professional modern cafe website.
+
+Design direction:
+
+- Premium cafe branding.
+- Warm cream and coffee-brown visual palette.
+- Clean typography.
+- Attractive food cards.
+- Rounded corners.
+- Subtle shadows.
+- Consistent spacing.
+- Modern dashboard layouts.
+- Professional navigation.
+- Responsive sidebar for staff dashboards.
+- Responsive customer layout.
+
+Customer website:
+- Attractive landing page.
+- Professional menu browsing.
+- Clear cart and checkout.
+- Easy order tracking.
+
+Admin:
+- Sidebar navigation.
+- Analytics cards.
+- Tables and filters.
+- Forms and modals.
+- Sales charts.
+
+Kitchen:
+- Large, readable order cards.
+- Clear status indicators.
+- Easy-to-use action buttons.
+- High-visibility new order notifications.
+
+Server:
+- Easy-to-read ready orders.
+- Table number visibility.
+- Delivery status controls.
+
+Make all pages responsive for desktop, tablets and mobile phones.
+
+Use genuine uploaded food images or user-provided image assets. Never insert fake food records just to display images.
+
+---
+
+# 17. DOCKER AND CONFIGURATION
+
+The entire application must run using Docker Compose.
+
+Create:
+
+- backend/Dockerfile
+- frontend/Dockerfile
+- docker-compose.yml
+- .env.example
+- backend/.env.example if needed
+- backend/src/main/resources/application.yml or application.properties
+- Flyway migration scripts
+
+Docker Compose must contain:
+
+1. PostgreSQL service.
+2. Spring Boot backend service.
+3. React frontend service.
+
+Configure:
+- PostgreSQL database name.
+- Database username.
+- Database password.
+- Backend port.
+- Frontend port.
+- Backend database connection.
+- Environment variables.
+- Persistent PostgreSQL volume.
+- Health checks.
+- Correct service startup dependencies.
+
+Use service names for Docker-to-Docker communication.
+
+IMPORTANT:
+
+Inside Docker, the backend must connect to PostgreSQL using the PostgreSQL service hostname, not localhost.
+
+For example:
+
+jdbc:postgresql://postgres:5432/cafeflow
+
+When running Spring Boot directly on the host, use the appropriate localhost database URL.
+
+Do not mix host networking and container networking incorrectly.
+
+Use environment variables rather than hardcoding credentials.
+
+Provide a complete .env.example with safe placeholder values.
+
+Never commit real passwords or JWT secrets.
+
+Configure CORS correctly for the frontend origin.
+
+Configure Vite environment variables properly.
+
+Use a persistent Docker volume so PostgreSQL data survives container recreation.
+
+---
+
+# 18. MAVEN AND FRONTEND DEPENDENCY MANAGEMENT
+
+Create a correct backend pom.xml.
+
+Ensure:
+- Spring Boot parent version is compatible.
+- Java version is 21.
+- Dependencies are compatible.
+- No duplicate dependency declarations.
+- No unnecessary dependencies.
+- Maven compiler configuration is correct.
+- Spring Boot Maven plugin is configured.
+
+Create a correct frontend package.json.
+
+Ensure:
+- Compatible React and Vite versions.
+- Correct TypeScript configuration.
+- Correct Tailwind configuration for the selected version.
+- All imported packages exist.
+- All npm scripts work.
+
+Do not invent library APIs or use outdated configuration instructions.
+
+---
+
+# 19. ERROR HANDLING AND SECURITY
+
+Implement:
+
+- Global backend exception handler.
+- Request validation.
+- Proper error response DTO.
+- Database constraint handling.
+- Duplicate email handling.
+- Invalid login handling.
+- Invalid order handling.
+- Missing menu item handling.
+- Unauthorized access handling.
+- Invalid status transition handling.
+- File upload validation.
+- Maximum upload size.
+- Secure image handling.
+- SQL injection protection through JPA parameterization.
+- XSS-conscious frontend rendering.
+- JWT expiration.
+- Appropriate token storage and logout behavior.
+- Rate limiting or login throttling where practical.
+
+Never expose:
+- Database credentials.
+- JWT secrets.
+- Password hashes.
+- Internal stack traces.
+- Sensitive customer information.
+
+---
+
+# 20. TESTING REQUIREMENTS
+
+Do not assume that code is correct just because it has been generated.
+
+Test the complete application.
+
+### Backend tests
+
+Test:
+- Customer registration.
+- Duplicate email rejection.
+- Customer login.
+- Admin password login.
+- Staff login.
+- Role-based access.
+- Menu CRUD.
+- Category CRUD.
+- Order creation.
+- Order total calculation.
+- Kitchen status updates.
+- Server delivery updates.
+- Payment confirmation.
+- Database persistence.
+
+### Frontend tests
+
+Test:
+- Customer registration and login.
+- Menu loading.
+- Cart operations.
+- Checkout validation.
+- Order tracking.
+- Admin menu management.
+- Kitchen order actions.
+- Server delivery actions.
+
+### Integration tests
+
+Verify this complete scenario:
+
+1. Customer registers.
+2. Customer logs in.
+3. Admin adds a food item.
+4. Customer sees that food item.
+5. Customer adds it to cart.
+6. Customer selects dine-in and a table.
+7. Customer places an order.
+8. Order is saved in PostgreSQL.
+9. Kitchen receives the order.
+10. Kitchen accepts it.
+11. Kitchen marks it PREPARING.
+12. Kitchen marks it READY.
+13. Server receives the notification.
+14. Server marks it OUT_FOR_DELIVERY.
+15. Server marks it SERVED.
+16. Customer sees SERVED on the tracking page.
+17. Admin can see the completed order.
+
+Verify that restarting containers does not delete database records.
+
+---
+
+# 21. DEVELOPMENT EXECUTION STRATEGY
+
+Do not attempt to generate disconnected files without checking their dependencies.
+
+Build the application in the following phases.
+
+### Phase 1: Project setup
+
+- Create complete project structure.
+- Configure Java 21.
+- Configure Spring Boot.
+- Configure React + TypeScript + Vite.
+- Configure PostgreSQL.
+- Configure Maven.
+- Configure Docker Compose.
+- Verify database connectivity.
+
+### Phase 2: Database
+
+- Create Flyway migrations.
+- Create JPA entities.
+- Define relationships.
+- Create repositories.
+- Verify database schema.
+
+### Phase 3: Authentication
+
+- Implement customer registration.
+- Implement customer login.
+- Implement Admin password-only login.
+- Implement Kitchen and Server login.
+- Implement JWT.
+- Implement Spring Security.
+- Test role-based authorization.
+
+### Phase 4: Admin functionality
+
+- Dashboard.
+- Menu management.
+- Category management.
+- Staff management.
+- Table management.
+- Order management.
+- Analytics.
+
+### Phase 5: Customer functionality
+
+- Homepage.
+- Menu.
+- Search and filters.
+- Cart.
+- Checkout.
+- Order history.
+- Order tracking.
+
+### Phase 6: Kitchen functionality
+
+- Incoming orders.
+- Accept order.
+- Preparing.
+- Ready.
+- Real-time notifications.
+
+### Phase 7: Server functionality
+
+- Ready orders.
+- Assignment.
+- Delivery.
+- Served status.
+- Real-time updates.
+
+### Phase 8: Integration
+
+- Connect all frontend pages to backend APIs.
+- Connect WebSocket.
+- Verify database persistence.
+- Verify role restrictions.
+- Verify complete order workflow.
+
+### Phase 9: Testing and fixing
+
+Run:
+- mvn clean test
+- mvn clean package
+- npm install
+- npm run build
+- Docker Compose validation
+- Docker Compose build
+
+Fix all compilation errors, missing dependencies, TypeScript errors, configuration mistakes, API mismatches and runtime failures.
+
+Repeat the relevant build and test commands after every correction.
+
+Do not claim that a build passed unless the command was actually executed successfully.
+
+---
+
+# 22. FINAL PROJECT DELIVERABLES
+
+The final project must include:
+
+1. Complete Spring Boot backend source code.
+2. Complete React frontend source code.
+3. Complete PostgreSQL schema and Flyway migrations.
+4. All required REST APIs.
+5. Authentication and authorization.
+6. All four dashboards.
+7. Real-time order communication.
+8. Dockerfiles.
+9. Docker Compose.
+10. Environment variable examples.
+11. Maven pom.xml.
+12. Frontend package.json.
+13. README.md.
+14. API documentation.
+15. Testing files.
+16. Setup instructions.
+17. Execution instructions.
+18. Troubleshooting guide.
+
+README must explain:
+
+- Prerequisites.
+- Required Java version.
+- Node.js version.
+- Docker installation.
+- PostgreSQL configuration.
+- Environment variable setup.
+- How to start the application.
+- How to access the frontend.
+- How to access the backend.
+- How to test the APIs.
+- How to stop containers.
+- How to preserve database records.
+
+Include the correct local URLs and ports in the README.
+
+---
+
+# 23. STRICT RULES — DO NOT VIOLATE
+
+1. Do not replace Spring Boot with another backend.
+2. Do not replace PostgreSQL with another database.
+3. Do not create fake database records.
+4. Do not hardcode food items.
+5. Do not hardcode customer accounts.
+6. Do not expose Admin credentials.
+7. Do not allow public Admin registration.
+8. Do not allow customers to access staff APIs.
+9. Do not use frontend-only authentication.
+10. Do not create buttons without functionality.
+11. Do not create pages without API integration.
+12. Do not leave placeholder backend methods.
+13. Do not ignore compilation errors.
+14. Do not ignore runtime errors.
+15. Do not ignore Docker networking.
+16. Do not use incompatible dependency versions.
+17. Do not use Hibernate update as a replacement for Flyway migrations.
+18. Do not lose existing data when rebuilding containers.
+19. Do not claim successful testing without execution.
+20. Do not stop after creating the frontend.
+
+If a feature cannot be implemented in the current environment, explain the limitation clearly and provide a real implementation path instead of pretending it works.
+
+---
+
+# 24. FINAL INSTRUCTION
+
+Start by inspecting the available project workspace and its existing files.
+
+If the workspace is empty, create the project from scratch.
+
+If files already exist, inspect them before changing anything. Preserve valid work and avoid overwriting important existing files unnecessarily.
+
+Then build CafeFlow systematically.
+
+Prioritize:
+- Correct architecture.
+- Working backend.
+- Correct database relationships.
+- Secure authentication.
+- Complete frontend.
+- Real-time order management.
+- Full end-to-end integration.
+- Error-free configuration.
+
+Do not stop at planning or providing code snippets.
+
+Create and modify the actual project files using the available development environment.
+
+After implementation, execute the build and test commands, fix the errors, and verify the complete customer-to-kitchen-to-server workflow.
+
+At the end, provide:
+
+1. Final folder structure.
+2. Technologies used.
+3. Database configuration.
+4. Environment variables required.
+5. Commands to run the application.
+6. Frontend and backend URLs.
+7. API documentation location.
+8. Test results.
+9. Any remaining limitations.
+
+**FINAL GOAL: Deliver a fully functional, secure, responsive Java Full Stack Cafe Ordering & Kitchen Management System with React, Spring Boot and PostgreSQL, with no fake business data and with every major workflow connected and working.**

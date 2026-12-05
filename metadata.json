@@ -1,0 +1,6 @@
+{
+  "name": "VAMARA - Cafe Ordering & Kitchen Management System",
+  "description": "A full-featured cafe ordering, kitchen management, server delivery, and admin dashboard system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
